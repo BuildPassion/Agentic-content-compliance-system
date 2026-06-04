@@ -55,7 +55,6 @@ or environment-specific. They are **not present here**:
 |----------|-------------|-----|
 | `.env` | Real AWS credentials for Bedrock | Secrets — use `.env.example` (names only, no values) |
 | `data/` (~43 MB) | Runtime tree: assets, references, approved, results, sessions, indexes, logs | Real source material + outputs; created locally on first run |
-| `Real world data/` (~32 MB) | Actual pharmaceutical assets and reference sets | Confidential material |
 | `Runs/` | Internal end-to-end run analyses tied to real assets | Real product/study/clinical data — a scrubbed example is published as [docs/EXAMPLE_RUN.md](docs/EXAMPLE_RUN.md) |
 | `__pycache__/`, `*.pyc` | Python build artifacts | Regenerated automatically |
 

@@ -263,7 +263,6 @@ here:
 |---------------|-------------|--------------|
 | `.env` | Real AWS credentials for Bedrock | Secrets. A safe `.env.example` (names only, blank values) is provided instead. |
 | `data/` (≈43 MB) | Runtime working tree: `assets/`, `references/`, `approved/`, `results/`, `sessions/`, `indexes/`, `logs/`, `temp/` | Real assets, reference PDFs, review outputs, logs, and search indexes. Created locally on first run. |
-| `Real world data/` (≈32 MB) | Actual pharmaceutical promotional assets and their reference document sets | Confidential material. |
 | `Runs/` | Six internal end-to-end run analyses tied to real assets | Contain real product names, study citations, and clinical figures. The published [EXAMPLE_RUN.md](EXAMPLE_RUN.md) is a fully **anonymized** rewrite of one of these. |
 | `__pycache__/`, `*.pyc` | Python build artifacts | Regenerated automatically. |
 
