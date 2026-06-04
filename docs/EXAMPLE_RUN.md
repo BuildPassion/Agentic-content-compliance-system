@@ -2,7 +2,7 @@
 
 > **This is an anonymized illustration.** Every product name, study name, reference,
 > clinical figure, file path, and identifier below has been **replaced with fictional
-> placeholders** for confidentiality. No real asset, client, or patient data appears
+> placeholders** for confidentiality. No real asset or patient data appears
 > here. The *structure*, *timings*, *stage behavior*, and *types of findings* reflect
 > a genuine end-to-end run; the *content* is invented.
 
@@ -30,8 +30,8 @@ most importantly, the kinds of compliance issues it catches.
 | Error classifications by the fast model | 3 (2 retryable, 1 non-retryable) |
 
 **Outcome:** the asset was *not* cleared — two claims failed and ten require human
-follow-up. The two failures are exactly the kind of subtle compliance issues MLR
-review exists to catch (details in [§5](#5-what-the-system-caught)).
+follow-up. The two failures are exactly the kind of subtle compliance issues this
+review process exists to catch (details in [§5](#5-what-the-system-caught)).
 
 ---
 

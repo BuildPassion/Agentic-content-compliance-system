@@ -1,6 +1,6 @@
 # Agentic Content Compliance System
 
-An agentic pipeline for automated MLR (Medical, Legal, Regulatory) review of
+An agentic pipeline for automated compliance review of
 pharmaceutical promotional assets, built on the [Strands Agents](https://github.com/strands-agents)
 framework with Amazon Bedrock (Claude) models.
 
@@ -54,12 +54,10 @@ or environment-specific. They are **not present here**:
 | Excluded | What it was | Why |
 |----------|-------------|-----|
 | `.env` | Real AWS credentials for Bedrock | Secrets — use `.env.example` (names only, no values) |
-| `data/` (~43 MB) | Runtime tree: assets, references, approved, results, sessions, indexes, logs | Real client material + outputs; created locally on first run |
-| `Real world data/` (~32 MB) | Actual pharmaceutical assets and reference sets | Confidential client material |
+| `data/` (~43 MB) | Runtime tree: assets, references, approved, results, sessions, indexes, logs | Real source material + outputs; created locally on first run |
+| `Real world data/` (~32 MB) | Actual pharmaceutical assets and reference sets | Confidential material |
 | `Runs/` | Internal end-to-end run analyses tied to real assets | Real product/study/clinical data — a scrubbed example is published as [docs/EXAMPLE_RUN.md](docs/EXAMPLE_RUN.md) |
-| Internal docs | `IMPLEMENTATION_PLAN.md`, `LEARNINGS.md`, `STATUS.md`, `STRANDS_COMPREHENSIVE_GUIDE.md` | Internal planning/notes, not part of the product |
 | `__pycache__/`, `*.pyc` | Python build artifacts | Regenerated automatically |
-| Hardcoded test credentials | AWS keys once embedded in `test_*.py` | Removed; tests now load from `.env` |
 
 ```
 mlr_review_system/

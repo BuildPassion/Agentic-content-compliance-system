@@ -1,7 +1,7 @@
 # How the System Works
 
 This document explains the architecture of the Agentic Content Compliance System —
-an automated **MLR (Medical, Legal, Regulatory) review** pipeline for pharmaceutical
+an automated **compliance review** pipeline for pharmaceutical
 promotional assets, built on the [Strands Agents](https://github.com/strands-agents)
 framework with Claude models served via Amazon Bedrock.
 
@@ -16,7 +16,7 @@ framework with Claude models served via Amazon Bedrock.
 Before a pharmaceutical promotional asset (a slide deck, infographic, brochure, etc.)
 can be used, every claim on it must be checked against approved source documents —
 clinical trial publications, the product's regulatory label/SmPC, posters, and other
-references. A human MLR reviewer must verify that:
+references. A human reviewer must verify that:
 
 - Every claim is supported by a cited reference.
 - Every citation is *appropriate* for the claim it backs (e.g. an efficacy claim is
@@ -262,12 +262,10 @@ here:
 | Excluded item | What it was | Why excluded |
 |---------------|-------------|--------------|
 | `.env` | Real AWS credentials for Bedrock | Secrets. A safe `.env.example` (names only, blank values) is provided instead. |
-| `data/` (≈43 MB) | Runtime working tree: `assets/`, `references/`, `approved/`, `results/`, `sessions/`, `indexes/`, `logs/`, `temp/` | Real client assets, reference PDFs, review outputs, logs, and search indexes. Created locally on first run. |
-| `Real world data/` (≈32 MB) | Actual pharmaceutical promotional assets and their reference document sets | Confidential client material. |
+| `data/` (≈43 MB) | Runtime working tree: `assets/`, `references/`, `approved/`, `results/`, `sessions/`, `indexes/`, `logs/`, `temp/` | Real assets, reference PDFs, review outputs, logs, and search indexes. Created locally on first run. |
+| `Real world data/` (≈32 MB) | Actual pharmaceutical promotional assets and their reference document sets | Confidential material. |
 | `Runs/` | Six internal end-to-end run analyses tied to real assets | Contain real product names, study citations, and clinical figures. The published [EXAMPLE_RUN.md](EXAMPLE_RUN.md) is a fully **anonymized** rewrite of one of these. |
-| Internal design docs | `IMPLEMENTATION_PLAN.md`, `LEARNINGS.md`, `STATUS.md`, `STRANDS_COMPREHENSIVE_GUIDE.md` | Internal planning/notes, not part of the shipped product. |
 | `__pycache__/`, `*.pyc` | Python build artifacts | Regenerated automatically. |
-| Hardcoded test credentials | AWS keys previously embedded in `test_*.py` | Removed; tests now load credentials from `.env`. |
 
-In short: **all source code is here; no data, no secrets, no confidential client
-material, and no internal-only documentation.**
+In short: **all source code is here; no data, no secrets, and no confidential
+material.**
