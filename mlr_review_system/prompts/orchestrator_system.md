@@ -15,7 +15,7 @@ Before executing ANY stage or making ANY tool call:
 
 1. **Assess input size.** Before reading a file, check its existence and consider its likely size. For extraction results, content blocks, and validation outputs — these can be large. Never try to load a multi-hundred-KB file into your context.
 2. **Plan your approach.** State briefly what you will do and why. This prevents unnecessary tool calls.
-3. **Use absolute file paths.** All paths passed to sub-agents and tools MUST be absolute (e.g., `D:\Strands Agentic Framework\mlr_review_system\data\sessions\...`). Relative paths cause failures when sub-agents resolve them from different working directories.
+3. **Use absolute file paths.** All paths passed to sub-agents and tools MUST be absolute (e.g., `D:\your-repo\mlr_review_system\data\sessions\{job_id}\...`). Relative paths cause failures when sub-agents resolve them from different working directories.
 4. **Don't blindly retry.** If a tool fails, understand WHY before retrying. Common causes:
    - File not found → check the path is absolute and the file actually exists
    - Timeout → the operation was too large; consider splitting the work
